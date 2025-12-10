@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Взгляд изнутри - Социальные сети</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Стили из первой страницы */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    body {
+      background-color: #f5f8fc;
+      color: #333;
+      line-height: 1.6;
+      background-image: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      min-height: 100vh;
+    }
+    
+    .main-container {
+      max-width: 1200px;
+      margin: 20px auto;
+      background-color: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+    
+    .sticky {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    
+    .site-header {
+      background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+      width: 100%;
+      padding: 40px 20px;
+      color: #fff;
+      text-align: center;
+      min-height: 250px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    .site-header h1 {
+      font-size: 3.2rem;
+      color: white;
+      text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+      margin-bottom: 15px;
+    }
+    
+    .subtitle {
+      font-size: 1.3rem;
+      opacity: 0.9;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    .bar {
+      background-color: #002238;
+    }
+    
+    .navbar {
+      display: flex;
+      justify-content: center;
+      padding: 0;
+      flex-wrap: wrap;
+      background-color: #182848;
+    }
+    
+    .navbar a {
+      color: white;
+      text-decoration: none;
+      font-size: 1.1rem;
+      font-weight: 600;
+      padding: 18px 30px;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .navbar a:hover {
+      background-color: #4b6cb7;
+      transform: translateY(-2px);
+    }
+    
+    .navbar a i {
+      font-size: 1.2rem;
+    }
+    
+    .content-wrapper {
+      padding: 30px;
+    }
+    
+    .section {
+      background-color: white;
+      border-radius: 10px;
+      padding: 35px;
+      margin-bottom: 35px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      border-left: 5px solid #4b6cb7;
+    }
+    
+    h1 {
+      font-size: 2.8rem;
+      margin-bottom: 20px;
+      text-align: center;
+      color: #182848;
+    }
+    
+    h2 {
+      color: #182848;
+      border-bottom: 3px solid #4b6cb7;
+      padding-bottom: 12px;
+      margin-bottom: 30px;
+      font-size: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    h2 i {
+      color: #4b6cb7;
+    }
+    
+    h3 {
+      color: #4b6cb7;
+      margin: 25px 0 15px;
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    h3 i {
+      font-size: 1.3rem;
+    }
+    
+    p {
+      margin-bottom: 20px;
+      line-height: 1.8;
+      color: #333;
+      font-size: 1.1rem;
+      text-align: justify;
+    }
+    
+    ul, ol {
+      padding-left: 25px;
+      margin-bottom: 25px;
+    }
+    
+    li {
+      margin-bottom: 12px;
+      line-height: 1.6;
+      font-size: 1.1rem;
+    }
+    
+    .highlight {
+      background-color: #f0f5ff;
+      border-left: 5px solid #4b6cb7;
+      padding: 25px;
+      margin: 30px 0;
+      border-radius: 0 8px 8px 0;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+    }
+    
+    .image-container {
+      text-align: center;
+      margin: 30px 0;
+      padding: 20px;
+      background-color: #f9f9f9;
+      border-radius: 10px;
+      border: 1px solid #e0e0e0;
+    }
+    
+    .content-image {
+      width: 100%;
+      max-width: 800px;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    .image-caption {
+      text-align: center;
+      font-style: italic;
+      margin-top: 15px;
+      color: #666;
+      font-weight: 500;
+    }
+    
+    .timeline {
+      position: relative;
+      max-width: 800px;
+      margin: 40px auto;
+    }
+    
+    .timeline::after {
+      content: '';
+      position: absolute;
+      width: 6px;
+      background-color: #4b6cb7;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      margin-left: -3px;
+      border-radius: 3px;
+    }
+    
+    .timeline-item {
+      padding: 10px 40px;
+      position: relative;
+      width: 50%;
+      box-sizing: border-box;
+    }
+    
+    .timeline-item:nth-child(odd) {
+      left: 0;
+    }
+    
+    .timeline-item:nth-child(even) {
+      left: 50%;
+    }
+    
+    .timeline-content {
+      padding: 20px 30px;
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      border-left: 5px solid #4b6cb7;
+    }
+    
+    .timeline-year {
+      font-weight: bold;
+      color: #182848;
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+    
+    .timeline-item:nth-child(odd)::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      right: -13px;
+      background-color: white;
+      border: 4px solid #4b6cb7;
+      border-radius: 50%;
+      z-index: 1;
+      top: 15px;
+    }
+    
+    .timeline-item:nth-child(even)::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      left: -13px;
+      background-color: white;
+      border: 4px solid #4b6cb7;
+      border-radius: 50%;
+      z-index: 1;
+      top: 15px;
+    }
+    
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 25px;
+      margin: 30px 0;
+    }
+    
+    .impact-card {
+      background-color: white;
+      border-radius: 10px;
+      padding: 25px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+      border-top: 5px solid #4b6cb7;
+      transition: transform 0.3s;
+    }
+    
+    .impact-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+    }
+    
+    .impact-card h4 {
+      color: #182848;
+      margin-bottom: 15px;
+      font-size: 1.3rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .impact-card.positive {
+      border-top-color: #4CAF50;
+    }
+    
+    .impact-card.positive h4 i {
+      color: #4CAF50;
+    }
+    
+    .impact-card.negative {
+      border-top-color: #F44336;
+    }
+    
+    .impact-card.negative h4 i {
+      color: #F44336;
+    }
+    
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      padding: 30px;
+      border-top: 1px solid #ddd;
+      color: #666;
+      font-size: 1rem;
+      background-color: #f9f9f9;
+      border-radius: 0 0 15px 15px;
+    }
+    
+    @media (max-width: 992px) {
+      .site-header h1 {
+        font-size: 2.5rem;
+      }
+      
+      h1 {
+        font-size: 2.2rem;
+      }
+      
+      h2 {
+        font-size: 1.7rem;
+      }
+      
+      .navbar a {
+        padding: 15px 20px;
+        font-size: 1rem;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .main-container {
+        margin: 10px;
+        border-radius: 10px;
+      }
+      
+      .content-wrapper {
+        padding: 20px;
+      }
+      
+      .section {
+        padding: 25px;
+      }
+      
+      .navbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      
+      .navbar a {
+        justify-content: center;
+        padding: 15px;
+      }
+      
+      .timeline::after {
+        left: 31px;
+      }
+      
+      .timeline-item {
+        width: 100%;
+        padding-left: 70px;
+        padding-right: 25px;
+      }
+      
+      .timeline-item:nth-child(even) {
+        left: 0;
+      }
+      
+      .timeline-item:nth-child(odd)::after, 
+      .timeline-item:nth-child(even)::after {
+        left: 21px;
+      }
+      
+      .impact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .site-header h1 {
+        font-size: 2rem;
+      }
+      
+      .site-header {
+        padding: 30px 15px;
+        min-height: 200px;
+      }
+      
+      h1 {
+        font-size: 1.8rem;
+      }
+      
+      h2 {
+        font-size: 1.5rem;
+      }
+    }
+    
+    /* Анимации */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .section {
+      animation: fadeIn 0.6s ease-out;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="main-container">
+    <div class="sticky">
+      <div class="site-header">
+        <h1>Взгляд изнутри</h1>
+        <div class="subtitle">Глубокий анализ истории, влияния и механизмов работы социальных сетей в современном обществе</div>
+      </div>
+      
+      <div class="bar">
+        <nav class="navbar">
+          <a href="index.html"><i class="fas fa-home"></i> Главная</a>
+          <a href="ceti.html"><i class="fas fa-network-wired"></i> Социальные сети</a>
+          <a href="contact.html" style="background-color: #4b6cb7;"><i class="fas fa-eye"></i> Взгляд изнутри</a>
+          <a href="about.html"><i class="fas fa-user"></i> Наша команда</a>
+        </nav>
+      </div>
+    </div>
+    
+    <div class="content-wrapper">
+      <section class="section">
+        <h2><i class="fas fa-question-circle"></i> Что же такое социальная сеть?</h2>
+        <div class="image-container">
+          <img src="2i.webp" alt="Социальные сети" class="content-image">
+          <p class="image-caption">Социальные сети - цифровая реальность современного общества</p>
+        </div>
+        
+        <p>Социальные сети в интернете стали неотъемлемой частью нашей жизни. Они предоставляют возможность людям со всего мира общаться, делиться информацией и находить новых друзей.</p>
+        
+        <p>В данной статье мы рассмотрим основные принципы работы социальных сетей, их историю развития, а также преимущества и недостатки их использования. Мы также обсудим влияние социальных сетей на общество и способы использования их в личных и профессиональных целях. Наконец, мы рассмотрим вопросы безопасности и конфиденциальности в социальных сетях и поговорим о будущем этого явления в интернете.</p>
+      </section>
+      
+      <section class="section">
+        <h2><i class="fas fa-history"></i> История развития социальных сетей</h2>
+        
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-content">
+              <div class="timeline-year">1997</div>
+              <p><strong>SixDegrees.com</strong> - первая социальная сеть, позволяющая создавать профили и добавлять друзей. Закрылась в 2001 году из-за ограниченной доступности интернета.</p>
+            </div>
+          </div>
+          
+          <div class="timeline-item">
+            <div class="timeline-content">
+              <div class="timeline-year">2002-2003</div>
+              <p>Появление <strong>Friendster, MySpace и LinkedIn</strong>. Friendster стал популярен в Азии, MySpace - для творческого самовыражения, LinkedIn - для профессиональных связей.</p>
+            </div>
+          </div>
+          
+          <div class="timeline-item">
+            <div class="timeline-content">
+              <div class="timeline-year">2004</div>
+              <p><strong>Facebook</strong> - создан Марком Цукербергом в Гарварде. Стал самой популярной социальной сетью в мире с более чем 2 миллиардами пользователей.</p>
+            </div>
+          </div>
+          
+          <div class="timeline-item">
+            <div class="timeline-content">
+              <div class="timeline-year">2006</div>
+              <p><strong>Twitter</strong> - запущен как платформа для микроблогов. <strong>ВКонтакте</strong> - основана Павлом Дуровым, стала крупнейшей соцсетью в России.</p>
+            </div>
+          </div>
+          
+          <div class="timeline-item">
+            <div class="timeline-content">
+              <div class="timeline-year">2010-2011</div>
+              <p><strong>Instagram</strong> (2010) - для обмена фотографиями. <strong>Snapchat</strong> (2011) - с disappearing content.</p>
+            </div>
+          </div>
+          
+          <div class="timeline-item">
+            <div class="timeline-content">
+              <div class="timeline-year">2016</div>
+              <p><strong>TikTok</strong> - запущен как платформа для коротких видео. Быстро набрал популярность среди молодежи.</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="highlight">
+          <h3><i class="fas fa-lightbulb"></i> Какая соцсеть была первой в России?</h3>
+          <p>В российском сегменте интернета первой социальной сетью, завоевавшей известность, стали «Одноклассники». В более глобальном смысле вариантов несколько: зависит от того, что считать полноценной соцсетью.</p>
+          <p>Распространено мнение, что первая социальная сеть – Classmates.com, прообраз современных «Одноклассников», запущенный в 1995 году. Но с этим определением не все согласны: Classmates не имел многих функций современных соцсетей, в частности такой важной, как личный профиль.</p>
+          <p>Первой социальной сетью, отвечавшей большинству базовых критериев, принятых сегодня, стала SixDegrees.com. Проект был запущен в 1997 году, через два года после Classmates, и уже в 2001-м был закрыт. Впоследствии соцсеть была запущена снова, но в волну популярности уже не вписалась.</p>
+        </div>
+      </section>
+      
+      <section class="section">
+        <h2><i class="fas fa-chart-line"></i> Влияние социальных сетей на общество</h2>
+        
+        <div class="impact-grid">
+          <div class="impact-card positive">
+            <h4><i class="fas fa-plus-circle"></i> Положительное влияние</h4>
+            <p><strong>Коммуникация и общение:</strong> Возможность общаться с людьми по всему миру, поддерживать связь с друзьями и родственниками.</p>
+            <p><strong>Распространение информации:</strong> Быстрый доступ к новостям, образовательным материалам и культурному контенту.</p>
+            <p><strong>Бизнес и маркетинг:</strong> Новые возможности для продвижения товаров и услуг, взаимодействия с клиентами.</p>
+          </div>
+          
+          <div class="impact-card negative">
+            <h4><i class="fas fa-minus-circle"></i> Отрицательное влияние</h4>
+            <p><strong>Ментальное здоровье:</strong> Стресс, сравнение с другими, негативное влияние на самооценку, кибербуллинг.</p>
+            <p><strong>Информационная перегрузка:</strong> Слишком много информации, трудности с фильтрацией контента.</p>
+            <p><strong>Конфиденциальность:</strong> Риски утечки личных данных, слежка, манипуляция общественным мнением.</p>
+          </div>
+        </div>
+        
+        <h3><i class="fas fa-users"></i> Влияние на общественное мнение</h3>
+        <p>Социальные сети имеют большое влияние на формирование общественного мнения. Они позволяют людям выражать свои взгляды, делиться своими убеждениями и влиять на других. Это может быть полезным для распространения идей и привлечения внимания к важным проблемам, но также может приводить к распространению неправильной информации и манипуляции общественным мнением.</p>
+        
+        <h3><i class="fas fa-brain"></i> Влияние на ментальное здоровье</h3>
+        <p>Использование социальных сетей может иметь как положительное, так и отрицательное влияние на наше ментальное здоровье. С одной стороны, они могут помочь нам чувствовать себя связанными и поддержанными, особенно в трудные времена. С другой стороны, они могут стать источником стресса, сравнения с другими и негативного влияния на самооценку.</p>
+      </section>
+      
+      <section class="section">
+        <h2><i class="fas fa-code"></i> Блог, лента, фолловеры, социальная сеть…</h2>
+        
+        <div class="highlight">
+          <p>В понятиях «блог» и „социальная сеть“ тоже есть много неоднозначного. Блог – это сайт с контентом, представленным в определенном формате. Особенность блога в том, что информация в нем постоянно обновляется ведущим блог (блоггером), представляя информационную ленту с наиболее свежим контентом в верхней части.</p>
+        </div>
+        
+        <p>При каждом обновлении, запись, бывшая в начале ленты, „съезжает“ вниз, уступая место более свежей новости. Еще одной особенностью блога является круг постоянных читателей, отслеживающих и комментирующих записи (читатели чаще всего в свою очередь являются блоггерами и имеют собственный круг читателей). Собственно, читатели и формируют комьюнити данного автора (блога), а комментирование является основной формой сетевого взаимодействия.</p>
+        
+        <p>Наиболее прочные сообщества продолжают свое существование и за пределами интернет – «в реале». Таким образом интернет-сообщества могут иметь вполне реальное продолжение в офф-лайне. Как правило, это профессиональные, досуговые и другие целевые и тематические сообщества. Основа взаимодействия такого сообщества в виртуальном пространстве – контент, актуальная и быстро трансформирующаяся информация.</p>
+        
+        <p>Каждый из участников сетевого сообщества ( «френд», „фолловер“) формирует собственную индивидуальную новостную ленту (френдленту) для просмотра, вплетая в нее блог-ленту новостей тех членов сети, чья информация представляется наиболее релевантной его интересам и вкусам. Такая личная лента представляет из себя индивидуальное средство информации, в противоположность СМИ, средству массовой информации.</p>
+        
+        <p>В формировании популярности играет роль индивидуальность и имидж автора, частота публикаций, и их художественные и смысловые особенности. Огромное значение играет попадание автором в разделяемую систему ценностей сообщества, которое постепенно формируется вокруг авторитетных блоггеров и обсуждаемых тем ( «социальных объектов»).</p>
+      </section>
+      
+      <footer>
+        <p>Исследование подготовлено на основе анализа современных тенденций в социальных сетях</p>
+        <p>&copy; 2024 Взгляд изнутри: социальные сети и общество</p>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>

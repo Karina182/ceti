@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Социальные сети в нашей жизни</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    body {
+      background-color: #f5f8fc;
+      color: #333;
+      line-height: 1.6;
+      background-image: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      min-height: 100vh;
+    }
+    
+    .main-container {
+      max-width: 1200px;
+      margin: 20px auto;
+      background-color: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+    
+    .sticky {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    
+    .site-header {
+      background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+      width: 100%;
+      padding: 40px 20px;
+      color: #fff;
+      text-align: center;
+      min-height: 250px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    .site-header h1 {
+      font-size: 3.2rem;
+      color: white;
+      text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+      margin-bottom: 15px;
+    }
+    
+    .subtitle {
+      font-size: 1.3rem;
+      opacity: 0.9;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    .bar {
+      background-color: #002238;
+    }
+    
+    .navbar {
+      display: flex;
+      justify-content: center;
+      padding: 0;
+      flex-wrap: wrap;
+      background-color: #182848;
+    }
+    
+    .navbar a {
+      color: white;
+      text-decoration: none;
+      font-size: 1.1rem;
+      font-weight: 600;
+      padding: 18px 30px;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .navbar a:hover {
+      background-color: #4b6cb7;
+      transform: translateY(-2px);
+    }
+    
+    .navbar a i {
+      font-size: 1.2rem;
+    }
+    
+    .content-wrapper {
+      padding: 30px;
+    }
+    
+    .section {
+      background-color: white;
+      border-radius: 10px;
+      padding: 35px;
+      margin-bottom: 35px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      border-left: 5px solid #4b6cb7;
+    }
+    
+    h1 {
+      font-size: 2.8rem;
+      margin-bottom: 20px;
+      text-align: center;
+      color: #182848;
+    }
+    
+    h2 {
+      color: #182848;
+      border-bottom: 3px solid #4b6cb7;
+      padding-bottom: 12px;
+      margin-bottom: 30px;
+      font-size: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    h2 i {
+      color: #4b6cb7;
+    }
+    
+    h3 {
+      color: #4b6cb7;
+      margin: 25px 0 15px;
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    h3 i {
+      font-size: 1.3rem;
+    }
+    
+    p {
+      margin-bottom: 20px;
+      line-height: 1.8;
+      color: #333;
+      font-size: 1.1rem;
+      text-align: justify;
+    }
+    
+    ul, ol {
+      padding-left: 25px;
+      margin-bottom: 25px;
+    }
+    
+    li {
+      margin-bottom: 12px;
+      line-height: 1.6;
+      font-size: 1.1rem;
+    }
+    
+    .highlight {
+      background-color: #f0f5ff;
+      border-left: 5px solid #4b6cb7;
+      padding: 25px;
+      margin: 30px 0;
+      border-radius: 0 8px 8px 0;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+    }
+    
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 25px;
+      margin: 30px 0;
+    }
+    
+    .stat-card {
+      background: linear-gradient(to bottom right, #f0f5ff, #e3ecff);
+      border-radius: 10px;
+      padding: 25px 20px;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s;
+    }
+    
+    .stat-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: #182848;
+      margin-bottom: 10px;
+    }
+    
+    .stat-label {
+      color: #4b6cb7;
+      font-size: 1.1rem;
+      font-weight: 500;
+    }
+    
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 25px 0;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    
+    th, td {
+      padding: 15px 20px;
+      text-align: left;
+      border-bottom: 1px solid #e0e0e0;
+    }
+    
+    th {
+      background-color: #182848;
+      color: white;
+      font-weight: 600;
+    }
+    
+    tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+    
+    tr:hover {
+      background-color: #f0f5ff;
+    }
+    
+    .table-container {
+      overflow-x: auto;
+      margin: 25px 0;
+      border-radius: 8px;
+    }
+    
+    .image-container {
+      text-align: center;
+      margin: 30px 0;
+      padding: 20px;
+      background-color: #f9f9f9;
+      border-radius: 10px;
+      border: 1px solid #e0e0e0;
+    }
+    
+    .image-placeholder {
+      background-color: #f0f5ff;
+      border: 2px dashed #4b6cb7;
+      border-radius: 8px;
+      padding: 50px 30px;
+      color: #4b6cb7;
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+    
+    .image-caption {
+      text-align: center;
+      font-style: italic;
+      margin-top: 15px;
+      color: #666;
+      font-weight: 500;
+    }
+    
+    .chart-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: center;
+      margin: 30px 0;
+    }
+    
+    .chart {
+      flex: 1;
+      min-width: 300px;
+      background-color: white;
+      border-radius: 10px;
+      padding: 25px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      text-align: center;
+    }
+    
+    .chart h4 {
+      color: #182848;
+      margin-bottom: 20px;
+      font-size: 1.4rem;
+    }
+    
+    .chart-image {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+    
+    .survey-results {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 30px;
+      margin: 30px 0;
+    }
+    
+    .age-group {
+      background-color: #f9f9f9;
+      border-radius: 10px;
+      padding: 25px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s;
+      border-top: 5px solid #4b6cb7;
+    }
+    
+    .age-group:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    .age-group h4 {
+      color: #182848;
+      margin-bottom: 20px;
+      text-align: center;
+      font-size: 1.4rem;
+      border-bottom: 2px solid #4b6cb7;
+      padding-bottom: 10px;
+    }
+    
+    .age-group-image {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      margin: 15px 0;
+      border: 1px solid #e0e0e0;
+    }
+    
+    .conclusion {
+      background: linear-gradient(135deg, #182848 0%, #4b6cb7 100%);
+      color: white;
+      padding: 40px;
+      border-radius: 10px;
+      margin-top: 30px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+    
+    .conclusion h2 {
+      color: white;
+      border-bottom-color: rgba(255, 255, 255, 0.5);
+    }
+    
+    .conclusion h3 {
+      color: white;
+    }
+    
+    .conclusion ul, .conclusion li {
+      color: white;
+    }
+    
+    .social-networks-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      justify-content: center;
+      margin: 25px 0;
+    }
+    
+    .social-network {
+      background-color: #f0f5ff;
+      padding: 12px 25px;
+      border-radius: 30px;
+      font-weight: 600;
+      color: #182848;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .social-network:hover {
+      background-color: #4b6cb7;
+      color: white;
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(75, 108, 183, 0.3);
+    }
+    
+    .social-network i {
+      font-size: 1.2rem;
+    }
+    
+    .literature {
+      background-color: #f9f9f9;
+      border-radius: 10px;
+      padding: 30px;
+      margin-top: 40px;
+      border-left: 5px solid #182848;
+    }
+    
+    .literature h2 {
+      border-bottom: none;
+      color: #182848;
+    }
+    
+    .literature ol {
+      counter-reset: item;
+    }
+    
+    .literature li {
+      margin-bottom: 20px;
+      padding-left: 10px;
+    }
+    
+    .literature li:before {
+      content: counter(item) ". ";
+      counter-increment: item;
+      font-weight: bold;
+      color: #4b6cb7;
+    }
+    
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      padding: 30px;
+      border-top: 1px solid #ddd;
+      color: #666;
+      font-size: 1rem;
+      background-color: #f9f9f9;
+      border-radius: 0 0 15px 15px;
+    }
+    
+    @media (max-width: 992px) {
+      .site-header h1 {
+        font-size: 2.5rem;
+      }
+      
+      h1 {
+        font-size: 2.2rem;
+      }
+      
+      h2 {
+        font-size: 1.7rem;
+      }
+      
+      .navbar a {
+        padding: 15px 20px;
+        font-size: 1rem;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .main-container {
+        margin: 10px;
+        border-radius: 10px;
+      }
+      
+      .content-wrapper {
+        padding: 20px;
+      }
+      
+      .section {
+        padding: 25px;
+      }
+      
+      .stats-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      }
+      
+      .survey-results {
+        grid-template-columns: 1fr;
+      }
+      
+      .navbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      
+      .navbar a {
+        justify-content: center;
+        padding: 15px;
+      }
+      
+      .stat-number {
+        font-size: 2rem;
+      }
+      
+      table {
+        font-size: 0.9rem;
+      }
+      
+      th, td {
+        padding: 10px 15px;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .site-header h1 {
+        font-size: 2rem;
+      }
+      
+      .site-header {
+        padding: 30px 15px;
+        min-height: 200px;
+      }
+      
+      h1 {
+        font-size: 1.8rem;
+      }
+      
+      h2 {
+        font-size: 1.5rem;
+      }
+      
+      .stat-card {
+        padding: 20px 15px;
+      }
+      
+      .chart {
+        min-width: 100%;
+      }
+    }
+    
+    /* Анимации */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .section {
+      animation: fadeIn 0.6s ease-out;
+    }
+    
+    /* Иконки для социальных сетей */
+    .fa-telegram { color: #0088cc; }
+    .fa-vk { color: #4c75a3; }
+    .fa-tiktok { color: #000000; }
+    .fa-instagram { 
+      background: linear-gradient(45deg, #405de6, #5851db, #833ab4, #c13584, #e1306c, #fd1d1d);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .fa-facebook { color: #1877f2; }
+    .fa-whatsapp { color: #25d366; }
+    .fa-youtube { color: #ff0000; }
+    .fa-discord { color: #5865f2; }
+    .fa-twitter { color: #1da1f2; }
+
+.social-network:has(.fa-discord),
+.social-network:has(.fa-tiktok),
+.social-network:has(.fa-instagram),
+.social-network:has(.fa-facebook),
+.social-network:has(.fa-twitter),
+.social-network:has(.fa-viber),
+.social-network:has(.fa-snapchat) {
+  background-color: #ff0000 !important;
+  color: white !important;
+}
+
+
+/* Белые иконки на красном фоне */
+
+.social-network:nth-child(3) i,
+.social-network:nth-child(4) i,
+.social-network:nth-child(5) i,
+.social-network:nth-child(8) i,
+.social-network:nth-child(9) i,
+.social-network:nth-child(10) i {
+  color: white !important;
+}
+
+/* Для Instagram в красных блоках */
+.social-network:nth-child(1) .fa-instagram,
+.social-network:nth-child(2) .fa-instagram {
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  -webkit-text-fill-color: white !important;
+  color: white !important;
+}
+  </style>
+</head>
+
+<body>
+  <div class="main-container">
+    <div class="sticky">
+      <div class="site-header">
+        <h1>Социальные сети в нашей жизни</h1>
+        <a>Исследование роли социальных сетей в современном обществе: статистика, тренды и влияние на разные возрастные группы</a>
+      </div>
+      
+      <div class="bar">
+        <nav class="navbar">
+          <a href="index.html"><i class="fas fa-home"></i> Главная</a>
+          <a href="ceti.html"><i class="fas fa-network-wired"></i> Социальные сети</a>
+          <a href="contact.html"><i class="fas fa-eye"></i> Взгляд изнутри</a>
+          <a href="about.html"><i class="fas fa-user"></i> Наша команда</a>
+        </nav>
+      </div>
+    </div>
+    
+    <div class="content-wrapper">
+      <section class="section">
+        <h2><i class="fas fa-info-circle"></i> Введение</h2>
+        <p><strong>Социальная сеть</strong> — это онлайн-платформа, которая позволяет людям коммуницировать между собой и обмениваться информацией, знакомиться с новыми людьми, обмениваться содержательным контентом, делиться событиями своей жизни и где каждый пользователь имеет свой собственный профиль.</p>
+        
+        <div class="highlight">
+          <p><strong>Актуальность:</strong> сегодня доступность социальных сетей определяется бесплатной регистрацией и большими возможностями. В персональном профиле можно публиковать любые фотографии и сообщения, которые не противоречат политике сайта, использовать в учебных целях, а также продвигать свой аккаунт, заниматься рекламой и бизнесом.</p>
+        </div>
+        
+        <h3><i class="fas fa-bullseye"></i> Цель работы:</h3>
+        <p>Выяснить значимость социальных сетей.</p>
+        
+        <h3><i class="fas fa-tasks"></i> Задачи работы:</h3>
+        <ol>
+          <li>Выяснить, зачем нужны социальные сети.</li>
+          <li>Углубиться в их познание.</li>
+          <li>Выявить рейтинг социальных сетей.</li>
+        </ol>
+      </section>
+      
+      <section class="section">
+        <h2><i class="fas fa-book"></i> Теоретическая часть</h2>
+        <p>Социальные сети – это онлайн-платформы, которые позволяют пользователям создавать профили, обмениваться информацией, коммуницировать, делиться контентом и устанавливать связи с другими пользователями. Есть множество социальных сетей, такие как:</p>
+        
+        <div class="social-networks-list">
+          <div class="social-network"><i class="fab fa-telegram"></i> Telegram</div>
+          <div class="social-network"><i class="fab fa-vk"></i> ВКонтакте</div>
+          <div class="social-network"><i class="fab fa-discord"></i> Discord</div>
+          <div class="social-network"><i class="fab fa-tiktok"></i> TikTok</div>
+          <div class="social-network"><i class="fab fa-facebook"></i> WhatsApp</div>
+          <div class="social-network"><i class="fab fa-instagram"></i> Instagram</div>
+          <div class="social-network"><i class="fas fa-users"></i> Odnoklassniki</div>
+          <div class="social-network"><i class="fab fa-twitter"></i> Twitter</div>
+          <div class="social-network"><i class="fab fa-viber"></i> Viber</div>
+          <div class="social-network"><i class="fab fa-snapchat"></i> Snapchat</div>
+        </div>
+        
+        <h3><i class="fas fa-chart-bar"></i> Главная статистика соцсетей в мире</h3>
+        <p>(по данным сайта: https://inclient.ru/global-social-networks-stats/)</p>
+        
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-number">5.17 млрд</div>
+            <div class="stat-label">пользователей социальных сетей</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">63.7%</div>
+            <div class="stat-label">населения Земли используют соцсети</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">2 ч 20 мин</div>
+            <div class="stat-label">в день тратят на соцсети</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">91%</div>
+            <div class="stat-label">пользователей заходят с мобильных устройств</div>
+          </div>
+        </div>
+        
+        <h3><i class="fas fa-users"></i> Количество пользователей социальными сетями по годам</h3>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Год</th>
+                <th>Пользователи соцсетей</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>2027</td><td>5.85 млрд</td></tr>
+              <tr><td>2026</td><td>5.64 млрд</td></tr>
+              <tr><td>2025</td><td>5.42 млрд</td></tr>
+              <tr><td>2024</td><td>5.17 млрд</td></tr>
+              <tr><td>2023</td><td>4.89 млрд</td></tr>
+              <tr><td>2022</td><td>4.59 млрд</td></tr>
+              <tr><td>2021</td><td>4.26 млрд</td></tr>
+              <tr><td>2020</td><td>3.9 млрд</td></tr>
+              <tr><td>2019</td><td>3.51 млрд</td></tr>
+              <tr><td>2018</td><td>3.1 млрд</td></tr>
+              <tr><td>2017</td><td>2.73 млрд</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="image-caption">Таблица 1 - количество пользователей социальными сетями по годам</p>
+        
+        <h3><i class="fas fa-globe"></i> Пользователи интернета и социальных сетей по всему миру</h3>
+        <div class="image-container">
+          <img src="image.png" alt="Диаграмма пользователей интернета и соцсетей" class="chart-image">
+          <p class="image-caption">Рисунок 1 - Пользователи интернета и социальных сетей по всему миру (2024 год)</p>
+        </div>
+        
+        <h3><i class="fas fa-trophy"></i> Самые популярные социальные сети в мире (2024)</h3>
+        <div class="image-container">
+          <img src="iiii.png" alt="Рейтинг социальных сетей мира" class="chart-image">
+          <p class="image-caption">Рисунок 2 – самые популярные социальные сети в мире (2024)</p>
+        </div>
+        
+        <h3><i class="fas fa-flag"></i> Самые популярные социальные сети в России</h3>
+        <ol>
+          <li><i class="fab fa-telegram"></i> Telegram</li>
+          <li><i class="fab fa-vk"></i> «ВКонтакте»</li>
+          <li><i class="fab fa-tiktok"></i> TikTok</li>
+          <li><i class="fas fa-users"></i> «Одноклассники»</li>
+          <li><i class="fab fa-instagram"></i> Instagram</li>
+        </ol>
+        
+        <h3><i class="fas fa-clock"></i> Сколько времени люди проводят в социальных сетях?</h3>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Год</th>
+                <th>Время, затраченное на соцсети</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>2024</td><td>143 мин./день</td></tr>
+              <tr><td>2023</td><td>151 мин./день</td></tr>
+              <tr><td>2022</td><td>147 мин./день</td></tr>
+              <tr><td>2021</td><td>145 мин./день</td></tr>
+              <tr><td>2020</td><td>145 мин./день</td></tr>
+              <tr><td>2019</td><td>145 мин./день</td></tr>
+              <tr><td>2018</td><td>142 мин./день</td></tr>
+              <tr><td>2017</td><td>134 мин./день</td></tr>
+              <tr><td>2016</td><td>128 мин./день</td></tr>
+              <tr><td>2015</td><td>111 мин./день</td></tr>
+              <tr><td>2014</td><td>104 мин./день</td></tr>
+              <tr><td>2013</td><td>95 мин./день</td></tr>
+              <tr><td>2012</td><td>90 мин./день</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="image-caption">Таблица 2 – Статистика времени, проведенного пользователями в социальных сетях по годам</p>
+      </section>
+      
+      <section class="section">
+        <h2><i class="fas fa-poll"></i> Практическая часть: Опрос</h2>
+        <p>Был проведен опрос среди людей разных возрастов, задав им вопросы:</p>
+        <ul>
+          <li>Сколько времени вы уделяете социальным сетям?</li>
+          <li>В каких социальных сетях вы сидите больше всего?</li>
+          <li>С какой целью вы заходите в социальные сети?</li>
+        </ul>
+        
+        <h3><i class="fas fa-chart-pie"></i> Результаты опроса по возрастным группам:</h3>
+        
+        <div class="survey-results">
+          <div class="age-group">
+            <h4><i class="fas fa-user-graduate"></i> Подростки (14-19 лет)</h4>
+            <p><strong>Количество респондентов:</strong> 25 человек</p>
+            <div class="chart-container">
+              <div class="chart">
+                <h4>Среднее время</h4>
+                <img src="п1.png" class="age-group-image">
+              </div>
+              <div class="chart">
+                <h4>Популярные соцсети</h4>
+                <img src="п2.png" alt="Диаграмма соцсетей подростков" class="age-group-image">
+              </div>
+              <div class="chart">
+                <h4>Цели использования</h4>
+                <img src="п3.png" alt="Диаграмма целей подростков" class="age-group-image">
+              </div>
+            </div>
+            <p class="image-caption">Рисунок 3 – Диаграммы по результатам опроса подростков (14-19 лет)</p>
+          </div>
+          
+          <div class="age-group">
+            <h4><i class="fas fa-user-friends"></i> Молодые люди (20-30 лет)</h4>
+            <p><strong>Количество респондентов:</strong> 25 человек</p>
+            <div class="chart-container">
+              <div class="chart">
+                <h4>Среднее время</h4>
+                <img src="м1.png" alt="Диаграмма времени молодых" class="age-group-image">
+              </div>
+              <div class="chart">
+                <h4>Популярные соцсети</h4>
+                <img src="м2.png" alt="Диаграмма соцсетей молодых" class="age-group-image">
+              </div>
+              <div class="chart">
+                <h4>Цели использования</h4>
+                <img src="м3.png" alt="Диаграмма целей молодых" class="age-group-image">
+              </div>
+            </div>
+            <p class="image-caption">Рисунок 4 – Диаграммы по результатам опроса молодых людей (20-30 лет)</p>
+          </div>
+          
+          <div class="age-group">
+            <h4><i class="fas fa-user-tie"></i> Взрослые люди (31-50 лет)</h4>
+            <p><strong>Количество респондентов:</strong> 20 человек</p>
+            <div class="chart-container">
+              <div class="chart">
+                <h4>Среднее время</h4>
+                <img src="ж1.png" alt="Диаграмма времени взрослых" class="age-group-image">
+              </div>
+              <div class="chart">
+                <h4>Популярные соцсети</h4>
+                <img src="ж2.png" alt="Диаграмма соцсетей взрослых" class="age-group-image">
+              </div>
+              <div class="chart">
+                <h4>Цели использования</h4>
+                <img src="ж3.png" alt="Диаграмма целей взрослых" class="age-group-image">
+              </div>
+            </div>
+            <p class="image-caption">Рисунок 5 – Диаграммы по результатам опроса взрослых людей (31-50 лет)</p>
+          </div>
+          
+          <div class="age-group">
+            <h4><i class="fas fa-user-clock"></i> Пожилые люди (51+ лет)</h4>
+            <p><strong>Количество респондентов:</strong> 12 человек</p>
+            <div class="chart-container">
+              <div class="chart">
+                <h4>Среднее время</h4>
+                <img src="л1.png" alt="Диаграмма времени пожилых" class="age-group-image">
+              </div>
+              <div class="chart">
+                <h4>Популярные соцсети</h4>
+                <img src="л2.png" alt="Диаграмма соцсетей пожилых" class="age-group-image">
+              </div>
+              <div class="chart">
+                <h4>Цели использования</h4>
+                <img src="л3.png" alt="Диаграмма целей пожилых" class="age-group-image">
+              </div>
+            </div>
+            <p class="image-caption">Рисунок 6 – Диаграммы по результатам опроса пожилых людей (51+ лет)</p>
+          </div>
+        </div>
+        
+        <div class="highlight">
+          <p><strong><i class="fas fa-eye"></i> Наблюдение:</strong> по результатам опроса было выведено, что большая часть людей даже после запрета такой социальной сети, как Instagram, люди все равно продолжают пользоваться ей, путем подключения VPN.</p>
+          <p><strong>VPN</strong>, или виртуальная частная сеть, создает частное сетевое подключение между устройствами с помощью Интернета.</p>
+        </div>
+      </section>
+      
+      <section class="conclusion">
+        <h2><i class="fas fa-check-circle"></i> Заключение</h2>
+        <a>Таким образом, на основании всего вышесказанного можно констатировать. Социальные сети играют важную роль в современном обществе. Они позволяют людям общаться, делиться информацией и находить новых друзей и деловых партнеров. Однако, как и любая технология, социальные сети имеют свои плюсы и минусы. Мы можем ожидать, что в будущем социальные сети продолжат развиваться и изменять нашу жизнь, и мы должны быть готовы к этим изменениям и использовать все возможности социальных сетей для нашего блага.</a>
+        
+        <h3><i class="fas fa-chart-line"></i> Выводы по результатам опроса:</h3>
+        <ul>
+          <li><strong>Самые часто используемые социальные сети:</strong> TikTok, Telegram, ВКонтакте.</li>
+          <li><strong>Статистика времени в социальных сетях у каждого возраста индивидуальная:</strong>
+            <ul>
+              <li>Дети до 12 лет чаще в среднем проводят время в социальных сетях 1-2 часа</li>
+              <li>Подростки (13-19 лет) в среднем более 5 часов в день</li>
+              <li>Молодые люди (20-30 лет) около 2-3 часов в день</li>
+              <li>Взрослые люди (31-50 лет) в среднем 1-2 часа</li>
+              <li>Люди старше 50 лет - менее часа</li>
+            </ul>
+          </li>
+          <li><strong>Социальные сети чаще используются для:</strong>
+            <ul>
+              <li>Коммуникации и общения</li>
+              <li>Распространения информации</li>
+              <li>Развлечений</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+      
+      <section class="literature">
+        <h2><i class="fas fa-book-open"></i> Список литературы и ссылки</h2>
+        <ol>
+          <li>Что такое социальная сеть: чем хороши…[Электронный ресурс] Режим доступа:[https://pro-promotion.ru/articles/smm/chto-takoe-sotsialnye-seti-chem-oni-khoroshi]</li>
+          <li>Зачем и когда появились социальные сети в интернете [Электронный ресурс] Режим доступа:[https://vc.ru/social/772820-zachem-i-kogda-poyavilis-socialnye-seti-v-internete]</li>
+          <li>Социальная сеть[Электронный ресурс] Режим доступа: [https://ru.wikipedia.org/wiki/Социальная_сеть]</li>
+          <li>Социальная сеть:что это такое[Электронный ресурс] Режим доступа:[https://blog.ingate.ru/seo-wikipedia/socialnaya-set/]</li>
+          <li>Все о соцсетях:влияние социальных сетей на человека [Электронный ресурс] Режим доступа: [https://www.seonews.ru/columns/vse-o-sotsialnyih-setyah-i-vliyanie-na-cheloveka-problema-sotsialnyih-setey/]</li>
+          <li>Какие есть социальные сети[Электронный ресурс] Режим доступа:[https://semantica.in/blog/my-znaem-daleko-ne-vse-kakie-soczialnye-seti-sushhestvuyut-v-internete.html]</li>
+          <li>Социальные сети: Вред и польза[Электронный ресурс] Режим доступа:[https://www.samgups.ru/education/studentam/stranichka-psikhologa/sotsialnye-seti-polza-i-vred/]</li>
+          <li>Вред и польза социальных сетей- все плюсы и минусы[Электронный ресурс] Режим доступа:[https://killer-antiplagiat.ru/blog/vred-i-polza-socialnyx-setej]</li>
+          <li>Список социальных сетей в России [Электронный ресурс] Режим доступа:[https://starta.ru/blog/spisok-samyix-populyarnyix-soczialnyix-setej-v-rossii]</li>
+          <li>Социальные сети-…[Электронный ресурс] Режим доступа: [https://martrending.ru/smm/socialnye-seti-prostoe-opredelenie-funkcii-i-vidy]</li>
+        </ol>
+      </section>
+      
+      <footer>
+        <p>Исследование подготовлено на основе данных за 2024 год</p>
+        <p>Источники: https://inclient.ru/global-social-networks-stats/</p>
+        <p style="margin-top: 10px;">&copy; 2024 Исследование социальных сетей</p>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>

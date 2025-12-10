@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Наша команда - Исследование социальных сетей</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Стили из первой страницы */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    body {
+      background-color: #f5f8fc;
+      color: #333;
+      line-height: 1.6;
+      background-image: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      min-height: 100vh;
+    }
+    
+    .main-container {
+      max-width: 1200px;
+      margin: 20px auto;
+      background-color: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+    
+    .sticky {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    
+    .site-header {
+      background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+      width: 100%;
+      padding: 40px 20px;
+      color: #fff;
+      text-align: center;
+      min-height: 250px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    .site-header h1 {
+      font-size: 3.2rem;
+      color: white;
+      text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+      margin-bottom: 15px;
+    }
+    
+    .subtitle {
+      font-size: 1.3rem;
+      opacity: 0.9;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    .bar {
+      background-color: #002238;
+    }
+    
+    .navbar {
+      display: flex;
+      justify-content: center;
+      padding: 0;
+      flex-wrap: wrap;
+      background-color: #182848;
+    }
+    
+    .navbar a {
+      color: white;
+      text-decoration: none;
+      font-size: 1.1rem;
+      font-weight: 600;
+      padding: 18px 30px;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .navbar a:hover {
+      background-color: #4b6cb7;
+      transform: translateY(-2px);
+    }
+    
+    .navbar a i {
+      font-size: 1.2rem;
+    }
+    
+    .content-wrapper {
+      padding: 30px;
+    }
+    
+    .section {
+      background-color: white;
+      border-radius: 10px;
+      padding: 35px;
+      margin-bottom: 35px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      border-left: 5px solid #4b6cb7;
+    }
+    
+    h1 {
+      font-size: 2.8rem;
+      margin-bottom: 20px;
+      text-align: center;
+      color: #182848;
+    }
+    
+    h2 {
+      color: #182848;
+      border-bottom: 3px solid #4b6cb7;
+      padding-bottom: 12px;
+      margin-bottom: 30px;
+      font-size: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    h2 i {
+      color: #4b6cb7;
+    }
+    
+    h3 {
+      color: #4b6cb7;
+      margin: 25px 0 15px;
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    h3 i {
+      font-size: 1.3rem;
+    }
+    
+    p {
+      margin-bottom: 20px;
+      line-height: 1.8;
+      color: #333;
+      font-size: 1.1rem;
+      text-align: justify;
+    }
+    
+    ul, ol {
+      padding-left: 25px;
+      margin-bottom: 25px;
+    }
+    
+    li {
+      margin-bottom: 12px;
+      line-height: 1.6;
+      font-size: 1.1rem;
+    }
+    
+    .team-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      margin: 40px 0;
+      align-items: flex-start;
+    }
+    
+    .team-image {
+      flex: 1;
+      min-width: 300px;
+      max-width: 400px;
+    }
+    
+    .team-image img {
+      width: 100%;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      border: 5px solid white;
+    }
+    
+    .team-info {
+      flex: 2;
+      min-width: 300px;
+    }
+    
+    .team-description {
+      background-color: #f9f9f9;
+      padding: 25px;
+      border-radius: 10px;
+      margin-bottom: 30px;
+      border-left: 5px solid #4b6cb7;
+    }
+    
+    .contact-info {
+      background-color: #f0f5ff;
+      padding: 25px;
+      border-radius: 10px;
+      border-left: 5px solid #182848;
+    }
+    
+    .contact-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+      padding: 10px;
+      background-color: white;
+      border-radius: 8px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s;
+    }
+    
+    .contact-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    .contact-icon {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 20px;
+      flex-shrink: 0;
+    }
+    
+    .contact-icon i {
+      color: white;
+      font-size: 1.5rem;
+    }
+    
+    .contact-details {
+      flex: 1;
+    }
+    
+    .contact-details h4 {
+      color: #182848;
+      margin-bottom: 5px;
+      font-size: 1.1rem;
+    }
+    
+    .contact-details a {
+      color: #4b6cb7;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    
+    .contact-details a:hover {
+      color: #182848;
+      text-decoration: underline;
+    }
+    
+    .social-links {
+      display: flex;
+      gap: 15px;
+      margin-top: 30px;
+      justify-content: center;
+    }
+    
+    .social-link {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.5rem;
+      transition: all 0.3s;
+      text-decoration: none;
+    }
+    
+    .social-link:hover {
+      transform: translateY(-5px) scale(1.1);
+    }
+    
+    .vk-link {
+      background-color: #4c75a3;
+    }
+    
+    .telegram-link {
+      background-color: #0088cc;
+    }
+    
+    .email-link {
+      background-color: #d44638;
+    }
+    
+    .project-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 25px;
+      margin: 40px 0;
+    }
+    
+    .stat-box {
+      background: linear-gradient(to bottom right, #f0f5ff, #e3ecff);
+      border-radius: 10px;
+      padding: 25px 20px;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s;
+    }
+    
+    .stat-box:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+    }
+    
+    .stat-box i {
+      font-size: 2.5rem;
+      color: #4b6cb7;
+      margin-bottom: 15px;
+    }
+    
+    .stat-box h4 {
+      color: #182848;
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+    }
+    
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      padding: 30px;
+      border-top: 1px solid #ddd;
+      color: #666;
+      font-size: 1rem;
+      background-color: #f9f9f9;
+      border-radius: 0 0 15px 15px;
+    }
+    
+    @media (max-width: 992px) {
+      .site-header h1 {
+        font-size: 2.5rem;
+      }
+      
+      h1 {
+        font-size: 2.2rem;
+      }
+      
+      h2 {
+        font-size: 1.7rem;
+      }
+      
+      .navbar a {
+        padding: 15px 20px;
+        font-size: 1rem;
+      }
+      
+      .team-container {
+        flex-direction: column;
+      }
+      
+      .team-image {
+        max-width: 100%;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .main-container {
+        margin: 10px;
+        border-radius: 10px;
+      }
+      
+      .content-wrapper {
+        padding: 20px;
+      }
+      
+      .section {
+        padding: 25px;
+      }
+      
+      .navbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      
+      .navbar a {
+        justify-content: center;
+        padding: 15px;
+      }
+      
+      .project-stats {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .site-header h1 {
+        font-size: 2rem;
+      }
+      
+      .site-header {
+        padding: 30px 15px;
+        min-height: 200px;
+      }
+      
+      h1 {
+        font-size: 1.8rem;
+      }
+      
+      h2 {
+        font-size: 1.5rem;
+      }
+      
+      .contact-item {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+      }
+      
+      .contact-icon {
+        margin-right: 0;
+        margin-bottom: 15px;
+      }
+      
+      .project-stats {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    /* Анимации */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .section {
+      animation: fadeIn 0.6s ease-out;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="main-container">
+    <div class="sticky">
+      <div class="site-header">
+        <h1>Наша команда</h1>
+        <div class="subtitle">Исследовательский проект по изучению социальных сетей и их влияния на современное общество</div>
+      </div>
+      
+      <div class="bar">
+        <nav class="navbar">
+          <a href="index.html"><i class="fas fa-home"></i> Главная</a>
+          <a href="ceti.html"><i class="fas fa-network-wired"></i> Социальные сети</a>
+          <a href="contact.html"><i class="fas fa-eye"></i> Взгляд изнутри</a>
+          <a href="about.html" style="background-color: #4b6cb7;"><i class="fas fa-user"></i> Наша команда</a>
+        </nav>
+      </div>
+    </div>
+    
+    <div class="content-wrapper">
+      <section class="section">
+        <h2><i class="fas fa-users"></i> О нашем проекте</h2>
+        
+        <div class="team-container">
+          <div class="team-image">
+            <img src="we.jpg" alt="Наша команда">
+            <img src="we2.jpg" alt="Наша команда">
+            <img src="foto.jpg" alt="Наша команда">
+
+          </div>
+          
+          <div class="team-info">
+            <div class="team-description">
+              <h1>Наша Медиа-Команда</h1>
+              <p>Йоу! Мы — активисты, амбассадоры профессионалитета и просто крутые чувачки, которые верят, что студенческие годы — это время создавать ✨, а не просто наблюдать.</p>
+              
+              <p>Мы занимаемся креативом во всех его проявлениях: ловим моменты через объектив фотокамеры 📸, превращая жизнь нашего студенческого сообщества в яркую летопись.</p>
+              <p>Наше сердце 💙 — это общение. Мы находимся в постоянном диалоге с активом, слышим каждого, вдохновляем и объединяем. Мы — тот самый мост 🌉 между инициативой и ее воплощением.</p>
+              <p>Наше сердце 💙 — это общение. Мы находимся в постоянном диалоге с активом, слышим каждого, вдохновляем и объединяем. Мы — тот самый мост 🌉 между инициативой и ее воплощением.</p>
+              <p>Мы не просто делаем дела. Мы создаем события и воспоминания 🎉. Мы — энергия, преобразованная в действие ⚡. Мы — ваш студенческий актив! 💫</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <section class="section">
+        <h2><i class="fas fa-chart-pie"></i> Статистика проекта</h2>
+        
+        <div class="project-stats">
+          <div class="stat-box">
+            <i class="fas fa-user-friends"></i>
+            <h4>Команда</h4>
+            <p>18 активных участников</p>
+          </div>
+          
+          <div class="stat-box">
+            <i class="fas fa-clock"></i>
+            <h4>Длительность</h4>
+            <p>неделя исследования</p>
+          </div>
+          
+          <div class="stat-box">
+            <i class="fas fa-poll"></i>
+            <h4>Опросы</h4>
+            <p>82 респондента</p>
+          </div>
+          
+          <div class="stat-box">
+            <i class="fas fa-file-alt"></i>
+            <h4>Материалы</h4>
+            <p>10+ источников</p>
+          </div>
+        </div>
+      </section>
+      
+      <section class="section">
+        <h2><i class="fas fa-address-card"></i> Свяжитесь с нами</h2>
+        
+        <div class="contact-info">
+          <h3><i class="fas fa-user-circle"></i> Основной контакт</h3>
+          
+
+          
+          <div class="contact-item">
+            <div class="contact-icon">
+              <i class="fab fa-vk"></i>
+            </div>
+            <div class="contact-details">
+              <h4>ВКонтакте</h4>
+              <a href="https://vk.com/lnt_official" target="_blank">ЛНТ</a>
+            </div>
+          </div>
+          
+          <div class="contact-item">
+            <div class="contact-icon">
+              <i class="fab fa-telegram"></i>
+            </div>
+            <div class="contact-details">
+              <h4>Телеграмм-канал</h4>
+              <a href="https://t.me/+twpj0uhv_fszN2Ey" target="_blank">ЛНТ на связи</a>
+            </div>
+          </div>
+          
+
+          
+          <div class="social-links">
+            <a href="https://vk.com/lnt_official" class="social-link vk-link" target="_blank">
+              <i class="fab fa-vk"></i>
+            </a>
+            <a href="https://t.me/+twpj0uhv_fszN2Ey" class="social-link telegram-link" target="_blank">
+              <i class="fab fa-telegram"></i>
+            </a>
+            <a href="leninogors" class="social-link email-link" target="_blank">
+              <i class="fas fa-envelope"></i>
+            </a>
+          </div>
+        </div>
+      </section>
+      
+      <footer>
+        <p>Исследовательский проект "Социальные сети в нашей жизни" © 2024</p>
+        <p>Все данные, представленные на сайте, собраны и проанализированы нашей командой</p>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>
